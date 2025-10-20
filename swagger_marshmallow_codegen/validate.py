@@ -19,7 +19,7 @@ class MultipleOf(v.Validator):
         return self.message.format(input=value, n=self.n)
 
     def __call__(self, value):
-        if value % self.n != 0:
+        if self.n % value != 0:
             raise v.ValidationError(self._format_error(value))
         return value
 
