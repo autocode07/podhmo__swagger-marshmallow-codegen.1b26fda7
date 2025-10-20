@@ -10,5 +10,6 @@ from swagger_marshmallow_codegen.schema import AdditionalPropertiesSchema
 class Score(AdditionalPropertiesSchema):
     name = fields.String(required=True)
 
+
     class Meta:
         additional_field = fields.Integer()

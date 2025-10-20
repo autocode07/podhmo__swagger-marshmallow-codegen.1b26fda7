@@ -102,28 +102,8 @@ class SchemaWriter:
         c.m.stmt(LazyFormat("{} = {}", normalized_name, value))
 
     def write_field_many(self, c, d, schema_name, definition, name, field, opts):
-        self.accessor.update_option_on_property(c, field, opts)
-        opts.pop("many", None)
-
-        caller_name = self.accessor.resolver.resolve_caller_name(c, name, field)
-        if caller_name is None:
-            raise CodegenError("matched field class is not found. name=%r, schema=%r", name, schema_name)
-
-        normalized_name = self.resolver.resolve_normalized_name(name)
-        if normalized_name != name:
-            opts["data_key"] = name
-        if keyword.iskeyword(normalized_name) or normalized_name == "fields":
-            opts["data_key"] = normalized_name
-            normalized_name = normalized_name + "_"
-
-        def wrap(value, opts=opts):
-            if opts:
-                return LazyFormat("{}({}, {})", caller_name, value, LazyKeywordsRepr(opts))
-            else:
-                return LazyFormat("{}({})", caller_name, value)
-
-        field = field["items"]
-        return self.write_field_one(c, d, schema_name, definition, normalized_name, field, OrderedDict(), wrap=wrap)
+        """TODO: Implement this function"""
+        pass
 
     def write_primitive_schema(self, c, d, clsname, definition, many=False):
         c.im.from_(self.extra_schema_module, "PrimitiveValueSchema")
@@ -405,6 +385,30 @@ class Codegen:
 
     def write_import_(self, c):
         c.from_(*self.schema_class_path.rsplit(":", 1))
+        c.from_("marshmallow", "fields")
+
+    def write_body(self, c, d, targets):
+        sw = self.schema_writer_factory(self.accessor, self.schema_class)
+        if targets.get("schema", False):
+            DefinitionsSchemaWriter(self.accessor, sw).write(c.new_child(), d)
+        if targets.get("input", False):
+            PathsSchemaWriter(self.accessor, sw).write(c.new_child(), d)
+        if targets.get("output", False):
+            ResponsesSchemaWriter(self.accessor, sw).write(c.new_child(), d)
+
+    def codegen(self, d, targets, ctx=None, test=False):
+        c = ctx or Context()
+        self.write_header(c, test=test)
+        c.m.sep()
+        self.write_import_(c)
+        self.write_body(c, d, targets)
+        return c.m
+
+
+def lazy_json_dump(s):
+    import json
+    return LazyCallString(json.dumps, s)
+, 1))
         c.from_("marshmallow", "fields")
 
     def write_body(self, c, d, targets):

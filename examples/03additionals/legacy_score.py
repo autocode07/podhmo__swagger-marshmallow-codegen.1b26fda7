@@ -10,5 +10,6 @@ from marshmallow import fields
 class Score(AdditionalPropertiesSchema):
     name = fields.String(required=True)
 
+
     class Meta:
         additional_field = fields.Integer()

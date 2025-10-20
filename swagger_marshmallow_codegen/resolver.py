@@ -68,21 +68,8 @@ class Resolver:
             return Pair(type="object", format=None)
 
     def resolve_caller_name(self, c, field_name, field):
-        pair = self.resolve_type_and_format(field_name, field)
-        logger.debug("    resolve: type=%s, format=%s", pair.type, pair.format)
-
-        path = self.dispatcher.dispatch(pair, field)
-        if path is None:
-            return None
-
-        module, cls_name = path.rsplit(":", 1)
-        if module == "marshmallow.fields":
-            caller_name = "{}.{}".format("fields", cls_name)  # xxx:
-        else:
-            c.from_(module, cls_name)  # xxx
-            caller_name = cls_name
-        logger.debug("    resolve: field=%s", caller_name)
-        return caller_name
+        """TODO: Implement this function"""
+        pass
 
     def resolve_allof_definition(self, fulldata, d):
         ref_list = []

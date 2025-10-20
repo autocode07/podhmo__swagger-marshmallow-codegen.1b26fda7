@@ -7,9 +7,6 @@ class PrimitiveValueSchema:
     key = "value"
     missing_value = None
 
-    def __init__(self, *args, **kwargs):
-        self.schema = self.__class__.schema_class(*args, **kwargs)
-
     def _fix_exception(self, exc):  # xxx: side effect
         if hasattr(exc, "data") and self.key in exc.data:
             exc.data = exc.data[self.key]

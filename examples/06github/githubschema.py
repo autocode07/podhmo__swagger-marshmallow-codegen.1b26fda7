@@ -8344,13 +8344,16 @@ class UserTeamsInput:
         """
         List all of the teams across all of the organizations to which the authenticated user belongs. This method requires user or repo scope when authenticating via OAuth.
         """
-
         class Header(Schema):
-            X_GitHub_Media_Type = fields.String(description='You can check the current version of media type in responses.\n', data_key='X-GitHub-Media-Type')
+            X_GitHub_Media_Type = fields.String(description=
+                """You can check the current version of media type in responses.
+        """,
+                data_key='X-GitHub-Media-Type')
             Accept = fields.String(description='Is used to set specified media type.')
             X_RateLimit_Limit = fields.Integer(data_key='X-RateLimit-Limit')
             X_RateLimit_Remaining = fields.Integer(data_key='X-RateLimit-Remaining')
             X_RateLimit_Reset = fields.Integer(data_key='X-RateLimit-Reset')
+            X_GitHub_Request_Id = fields.Integer(data_key='X-GitHub-Request-Id')
             X_GitHub_Request_Id = fields.Integer(data_key='X-GitHub-Request-Id')
 
 
@@ -8611,13 +8614,16 @@ class UsersUsernameReposInput:
 class UsersUsernameStarredInput:
     class Get:
         """
-        List repositories being starred by a user.
-        """
-
         class Header(Schema):
-            X_GitHub_Media_Type = fields.String(description='You can check the current version of media type in responses.\n', data_key='X-GitHub-Media-Type')
+            X_GitHub_Media_Type = fields.String(description=
+                """You can check the current version of media type in responses.
+        """,
+                data_key='X-GitHub-Media-Type')
             Accept = fields.String(description='Is used to set specified media type.')
             X_RateLimit_Limit = fields.Integer(data_key='X-RateLimit-Limit')
+            X_RateLimit_Remaining = fields.Integer(data_key='X-RateLimit-Remaining')
+            X_RateLimit_Reset = fields.Integer(data_key='X-RateLimit-Reset')
+            X_GitHub_Request_Id = fields.Integer(data_key='X-GitHub-Request-Id')
             X_RateLimit_Remaining = fields.Integer(data_key='X-RateLimit-Remaining')
             X_RateLimit_Reset = fields.Integer(data_key='X-RateLimit-Reset')
             X_GitHub_Request_Id = fields.Integer(data_key='X-GitHub-Request-Id')
@@ -8696,9 +8702,10 @@ class GistsPublicOutput:
 class GistsStarredOutput:
     class Get200(GistsItem):
         """OK"""
+
         def __init__(self, *args, **kwargs):
-            kwargs['many'] = True
-            super().__init__(*args, **kwargs)
+            """TODO: Implement this function"""
+            pass
 
 
 
@@ -9986,4 +9993,6 @@ class UsersUsernameReposOutput:
         """OK"""
         def __init__(self, *args, **kwargs):
             kwargs['many'] = True
+            super().__init__(*args, **kwargs)
+ny'] = True
             super().__init__(*args, **kwargs)

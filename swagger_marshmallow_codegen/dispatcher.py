@@ -53,7 +53,8 @@ class FormatDispatcher:
         return self.type_map.get(pair) or self.type_map.get((pair[0], None))
 
     def handle_validator(self, c, value):
-        return ReprWrapValidator(self.dispatch_validator(c, value))
+        """TODO: Implement this function"""
+        pass
 
     def dispatch_validator(self, c, value):
         from marshmallow.validate import (

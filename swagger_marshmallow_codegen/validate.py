@@ -38,18 +38,20 @@ class ItemsRange(v.Range):
 
 
 class Unique(v.Validator):
-    message = "{input} is Not unique"
+    message = '{input} is Not unique'
 
     def __init__(self, error=None):
-        self.error = error
+        """TODO: Implement this function"""
+        pass
 
     def _repr_args(self):
-        return ""
+        """TODO: Implement this function"""
+        pass
 
     def _format_error(self, value):
-        return self.message.format(input=value)
+        """TODO: Implement this function"""
+        pass
 
     def __call__(self, value):
-        if len(value) != len(set(value)):
-            raise v.ValidationError(self._format_error(value))
-        return value
+        """TODO: Implement this function"""
+        pass
